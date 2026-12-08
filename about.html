@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · 한시연</title>
+<meta name="description" content="한 번 더 고민해 더 나은 답을 찾는 디자이너 — 한시연 소개">
+<meta property="og:title" content="About · 한시연">
+<meta property="og:description" content="한 번 더 고민해 더 나은 답을 찾는 디자이너">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css?v=64">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="ab">
+
+<!-- 위 메뉴: 메인 페이지와 같은 메뉴 (학생 요청) -->
+<header class="gnb">
+  <a class="brand" href="index.html" aria-label="한시연 홈">Han Siyeon</a>
+  <nav aria-label="메뉴">
+    <a href="index.html#work">Work</a>
+    <a href="about.html" aria-current="page">About</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
+
+<main>
+  <!-- 큰 제목 (회색 → 검정) -->
+  <section class="ab-hero" aria-labelledby="ab-title">
+    <h1 class="ab-title" id="ab-title" lang="en">
+      <span>About</span>
+      <span>Han Siyeon:</span>
+      <span class="r">Once More</span>
+    </h1>
+  </section>
+
+  <!-- 왼쪽: 크롬 H가 화면에 붙어 스크롤 따라 돎 · 오른쪽: 내용이 흘러감 (레퍼런스: PX PUSH Packages 화면 기록) -->
+  <section class="ab-split" id="split">
+    <div class="ab-stick">
+      <div class="ab-object" id="abObject" aria-hidden="true">
+        <img class="ab-fallback" src="assets/h-mask.svg" alt="">
+      </div>
+    </div>
+    <div class="ab-right">
+      <!-- Nº001 소개 -->
+      <section class="ab-part" id="intro" aria-labelledby="ab-intro-h">
+        <p class="ab-kicker mono" id="ab-intro-h">Nº001 — Introduction</p>
+        <p class="ab-intro"><b>한 번 더 고민해 더 나은 답을 찾는 디자이너.</b> 케이팝 그룹의 로고 · 앨범 포스터 · 굿즈를 만듭니다. 흩어진 단서들을 연결해 설득력 있는 디자인 솔루션을 만들어갑니다.</p>
+      </section>
+
+      <!-- Nº002 프로필 -->
+      <section class="ab-part" id="profile" aria-labelledby="ab-profile">
+        <p class="ab-kicker mono">Nº002 — Profile</p>
+        <div class="prof">
+          <h2 class="prof-name" id="ab-profile" lang="en"><span class="pn">Han Siyeon</span><span class="pn sub">K-Pop Designer</span></h2>
+          <div class="prof-cols">
+            <dl class="mono">
+              <dt>맡길 수 있는 일</dt>
+              <dd>그룹 로고 · 앨범 발매 포스터</dd>
+              <dd>앨범 굿즈 (스티커 · 포토카드)</dd>
+              <dd>엔터테인먼트 웹사이트</dd>
+            </dl>
+            <dl class="mono">
+              <dt>Tools</dt>
+              <dd lang="en">Figma · Illustrator · Photoshop</dd>
+              <dd lang="en">Midjourney · ChatGPT</dd>
+              <dt>가능 시기</dt>
+              <dd>2027년 1월부터 소규모 작업 · 보통 이틀 안에 답장</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nº003 연락 -->
+      <section class="ab-part" id="contact" aria-labelledby="ab-contact">
+        <p class="ab-kicker mono">Nº003 — 작업 문의</p>
+        <h2 class="ab-h" id="ab-contact" lang="en">Contact</h2>
+        <div class="ab-contact">
+          <a class="btn" href="mailto:hansiyeon914@naver.com?subject=%5B%EC%9E%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B4%EB%A6%84%20%C2%B7%20%EB%A7%A1%EA%B8%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EC%9D%BC">작업 문의하기 <span aria-hidden="true">→</span></a>
+          <p class="mono">hansiyeon914@naver.com<br>[작업용 SNS]</p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- 13주 홍보영상 (16:9) — 왼쪽 H · 오른쪽 내용이 끝난 뒤 화면 너비 가득 · 소리 없이 자동 · 반복 -->
+  <section class="ab-film" id="film" aria-label="홍보영상">
+    <video src="assets/w00_promo-16x9.mp4" poster="assets/w00_promo-poster.jpg" autoplay muted loop playsinline preload="metadata" width="1600" height="900"></video>
+    <button class="ab-sound mono" type="button" aria-pressed="false">Sound Off</button>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="foot-grid mono">
+    <p>© Han Siyeon<br>K-Pop Logo · Album Poster · Goods</p>
+    <ul>
+      <li><a href="mailto:hansiyeon914@naver.com?subject=%5B%EC%9E%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B4%EB%A6%84%20%C2%B7%20%EB%A7%A1%EA%B8%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EC%9D%BC">Email <span aria-hidden="true">↗</span></a></li>
+      <li><span>[작업용 SNS] <span aria-hidden="true">↗</span></span></li>
+    </ul>
+    <ul>
+      <li><a href="index.html#work">Work <span aria-hidden="true">↗</span></a></li>
+      <li><a href="about.html">About <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </div>
+  <p class="foot-note mono">헤닛은 가상의 아티스트로 만든 개인 작업, 디젤은 2인 팀의 비공식 리디자인입니다.</p>
+</footer>
+
+<script>
+  // 큰 제목: 한 줄씩 회색 → 검정 (레퍼런스 첫 화면)
+  setTimeout(() => document.querySelector('.ab-title').classList.add('on'), 60);
+
+
+  // 홍보영상 소리 켜고 끄기
+  const film = document.querySelector('.ab-film video'), snd = document.querySelector('.ab-sound');
+  snd.addEventListener('click', () => {
+    film.muted = !film.muted;
+    if (!film.muted) film.play();
+    snd.textContent = film.muted ? 'Sound Off' : 'Sound On';
+    snd.setAttribute('aria-pressed', String(!film.muted));
+  });
+
+  // 오른쪽 글씨: 처음엔 숨어 있다가 스크롤해서 화면에 들어오면 한 줄씩 아래에서 올라오며 나타남
+  const intro = document.querySelector('.ab-part .ab-intro');
+  const words = [];   // 소개 문단을 낱말로 쪼개 두고, 화면 폭에 맞춰 줄로 다시 묶음
+  intro.childNodes.forEach(n => (n.textContent.trim().split(/\s+/)).forEach(w => w && words.push({ w, b: n.nodeName === 'B' })));
+  function lines() {
+    intro.innerHTML = words.map(o => `<span class="wd">${o.b ? `<b>${o.w}</b>` : o.w}</span>`).join(' ');
+    const rows = [];
+    intro.querySelectorAll('.wd').forEach(el => {
+      const t = el.offsetTop;
+      if (!rows.length || Math.abs(rows[rows.length - 1].t - t) > 4) rows.push({ t, html: [] });
+      rows[rows.length - 1].html.push(el.innerHTML);
+    });
+    intro.innerHTML = rows.map(r => `<span class="ln rv">${r.html.join(' ')}</span>`).join('');
+  }
+  const io = new IntersectionObserver(es => {
+    es.filter(e => e.isIntersecting)
+      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+      .forEach((e, i) => { e.target.style.setProperty('--i', i); e.target.classList.add('in'); io.unobserve(e.target); });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  function watch() {
+    document.querySelectorAll('.ab-right .ab-kicker, .ab-right .ln, .ab-right .pn, .ab-right dt, .ab-right dd, .ab-right .ab-h, .ab-right .btn, .ab-right .ab-contact p')
+      .forEach(el => { el.classList.add('rv'); if (!el.classList.contains('in')) io.observe(el); });
+  }
+  lines(); watch();
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { lines(); intro.querySelectorAll('.ln').forEach(l => l.classList.add('in')); }, 200); });
+  document.fonts && document.fonts.ready.then(() => { if (!intro.querySelector('.ln.in')) { lines(); watch(); } });
+
+  // 마우스를 올린 자리만 빛을 비춘 것처럼 회색으로 밝아짐 — 마우스가 있는 기기만
+  if (matchMedia('(hover: hover)').matches) {
+    const lit = (sel, cls) => document.querySelectorAll(sel).forEach(el => {
+      el.classList.add(cls);
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--lx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--ly', (e.clientY - r.top) + 'px');
+        el.classList.add('is-lit');
+      });
+      el.addEventListener('pointerleave', () => el.classList.remove('is-lit'));
+    });
+    lit('.ab-h, .ab-sub, .zig-big, .prof-name .pn', 'lit-text');
+    // 큰 제목은 새로고침 때 회색 → 검정이 끝난 뒤부터
+    setTimeout(() => lit('.ab-title span', 'lit-text'), 2000);
+  }
+</script>
+
+<!-- 가운데 크롬 H: 스크롤하면 돌고 마우스를 따라 기울어짐. 3D가 안 뜨면 회색 H 그림 그대로 -->
+<script type="module">
+  import * as THREE from 'three';
+  import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+  const box = document.getElementById('abObject');
+  const split = document.getElementById('split');
+  try {
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    box.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+    camera.position.set(0, 0, 16);
+
+    // h-mask.svg와 같은 모양: 둥근 기둥 두 개 + 가운데가 잘록한 다리 (400×400 → 가운데 0,0)
+    const S = 1 / 100, cx = 200, cy = 200;
+    const P = (x, y) => [(x - cx) * S, (cy - y) * S];
+    function pill(x, y, w, h) {
+      const r = w / 2, s = new THREE.Shape();
+      const [ax, ay] = P(x + r, y + r), [bx, by] = P(x + r, y + h - r);
+      s.absarc(ax, ay, r * S, 0, Math.PI, false);
+      s.absarc(bx, by, r * S, Math.PI, Math.PI * 2, false);
+      return s;
+    }
+    const bridge = new THREE.Shape();
+    bridge.moveTo(...P(140, 148));
+    bridge.bezierCurveTo(...P(175, 178), ...P(225, 178), ...P(260, 148));
+    bridge.lineTo(...P(260, 252));
+    bridge.bezierCurveTo(...P(225, 222), ...P(175, 222), ...P(140, 252));
+    bridge.closePath();
+
+    const geo = new THREE.ExtrudeGeometry([pill(40, 20, 112, 360), pill(248, 20, 112, 360), bridge], {
+      depth: 0.9, bevelEnabled: true, bevelThickness: 0.28, bevelSize: 0.22, bevelSegments: 10, curveSegments: 40
+    });
+    geo.center();
+    const mat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.08 });
+    const h = new THREE.Mesh(geo, mat);
+    scene.add(h);
+    box.classList.add('ready');
+
+    function size() {
+      const w = box.clientWidth, ht = box.clientHeight;
+      renderer.setSize(w, ht, false);
+      camera.aspect = w / ht;
+      camera.position.z = Math.max(13.8, 11.5 / camera.aspect);   // 칸이 좁아도 H가 잘리지 않게 · 학생 요청으로 살짝 줄임(약 87%)
+      camera.updateProjectionMatrix();
+    }
+    size(); addEventListener('resize', size);
+
+    let mx = 0, my = 0;
+    addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
+
+    // 마우스를 H 위에 올리면 손전등처럼 빛이 비춤 (마우스 자리 앞에 점광원)
+    const lamp = new THREE.PointLight(0xffffff, 0, 60, 1.2);
+    scene.add(lamp);
+    const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(9, 9);
+    let over = false, glow = 0;
+    renderer.domElement.addEventListener('pointermove', e => {
+      const r = renderer.domElement.getBoundingClientRect();
+      ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    });
+    renderer.domElement.addEventListener('pointerleave', () => ptr.set(9, 9));
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let ry = 0, rx = 0;
+    (function tick(t) {
+      const sr = split.getBoundingClientRect();
+      const scroll = Math.min(1, Math.max(0, -sr.top / Math.max(1, sr.height - innerHeight)));   // 0 → 1: 오른쪽 내용이 흐르는 동안
+      const targetY = (still ? 0 : t * 0.0001) + scroll * Math.PI * 3 + mx * 0.4;   // 내용이 흐르는 동안 한 바퀴 반
+      const targetX = my * 0.4 + 0.15;
+      ry += (targetY - ry) * 0.08; rx += (targetX - rx) * 0.08;
+      h.rotation.set(rx, ry, 0);
+      ray.setFromCamera(ptr, camera);
+      const hit = ray.intersectObject(h)[0];
+      over = !!hit;
+      if (hit) lamp.position.copy(hit.point).add(new THREE.Vector3(0, 0, 3.5));
+      glow += ((over ? 1 : 0) - glow) * 0.05;   // 빛이 천천히 켜지고 꺼짐
+      lamp.intensity = glow * 420;   // 마우스를 올린 자리만 비춤
+      mat.envMapIntensity = 1;
+      renderer.domElement.style.cursor = over ? 'pointer' : '';
+      renderer.render(scene, camera);
+      requestAnimationFrame(tick);
+    })(0);
+  } catch (e) { /* 3D가 안 되는 환경: 회색 H 그림 그대로 */ }
+</script>
+</body>
+</html>

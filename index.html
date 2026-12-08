@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한시연 · 케이팝 그룹 로고, 앨범 포스터, 굿즈 디자이너</title>
+<meta name="description" content="신인 K팝 그룹의 로고부터 굿즈까지, 이름의 뜻을 상징 하나로 잇는 디자이너">
+<meta property="og:title" content="한시연 · 케이팝 그룹 로고, 앨범 포스터, 굿즈 디자이너">
+<meta property="og:description" content="신인 K팝 그룹의 로고부터 굿즈까지, 이름의 뜻을 상징 하나로 잇는 디자이너">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css?v=64">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+
+<header class="gnb">
+  <a class="brand" href="index.html" aria-label="한시연 홈">Han Siyeon</a>
+  <nav aria-label="메뉴">
+    <a href="#work">Work</a>
+    <a href="about.html">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 첫 화면: 흰 바탕 · 위에 흐르는 큰 제목 띠(PX PUSH) · 가운데 흐린 덩어리 안에 작업이 비침, 스크롤하면 그 안으로 들어감(Podium) -->
+  <!-- 첫 화면 (PX PUSH 구성 + 책 오브제): 가운데 덮인 책. 바탕은 흰색.
+       스크롤하면 표지가 열리고, 두꺼운 보드북처럼 한 장씩 넘어가며 펼친 면마다 작업 하나 -->
+  <section class="hero" aria-label="소개">
+    <div class="hero-sticky">
+      <div class="book" id="book">
+        <!-- 실제 책처럼: 뒤표지 · 책등 · 종이 단면(앞 · 위 · 아래). 두께는 JS가 --d로 정함 -->
+        <div class="backcover">
+          <div class="bc-in"></div>
+          <div class="bc-out metal">
+            <svg class="cover-art" viewBox="0 0 300 360" aria-hidden="true">
+              <text x="150" y="300" text-anchor="middle" class="etch">hansiyeon914@naver.com</text>
+              <text x="150" y="316" text-anchor="middle" class="etch">K-POP LOGO · ALBUM POSTER · GOODS</text>
+            </svg>
+          </div>
+        </div>
+        <div class="spine metal"><span>Han Siyeon — Portfolio Vol.01</span></div>
+        <div class="edge fore"></div>
+        <div class="edge top"></div>
+        <div class="edge bottom"></div>
+        <!-- 맨 뒤 오른쪽: 뒤표지 안쪽 (마지막 펼친 면 오른쪽) -->
+        <div class="base paper">
+          <div class="pg pg-text pg-end">
+            <p class="mono">Nº005 — Contact</p>
+            <p class="end-big">Get in touch →</p>
+            <a class="btn" href="mailto:hansiyeon914@naver.com?subject=%5B%EC%9E%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B4%EB%A6%84%20%C2%B7%20%EB%A7%A1%EA%B8%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EC%9D%BC" lang="en">Contact for Work <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <!-- 장 0: 앞 = 표지 · 뒤 = 작업 1 글 -->
+        <div class="leaf" style="--i:0">
+          <div class="face front cover">
+            <span class="sr-only">H 이니셜 · Han Siyeon 포트폴리오 Vol.01</span>
+          </div>
+          <div class="face back pg-text spread-l" style="--spread: url(assets/w01_henit-spread.jpg?v=3)" role="img" aria-label="헤닛 — 흰 실로 감은 나선 소라 오브제">
+            <p class="mono">Nº002.1</p>
+            <p class="pg-name">Henit</p>
+            <a class="mono pg-link" href="work-01.html" lang="en">View Work ↗</a>
+          </div>
+        </div>
+        <!-- 장 1: 앞 = 작업 1 그림 · 뒤 = 작업 2 글 -->
+        <div class="leaf paper" style="--i:1">
+          <div class="face front spread-r" style="--spread: url(assets/w01_henit-spread.jpg?v=3)" aria-hidden="true"></div>
+          <div class="face back pg-text spread-l on-dark" style="--spread: url(assets/w02_henit-goods-spread.jpg)" role="img" aria-label="애프터더썬 — 잔디 위에 펼쳐 놓은 알록달록한 구슬 오브제">
+            <p class="mono">Nº002.2</p>
+            <p class="sr-only">After the Sun</p>
+            <a class="mono pg-link" href="work-02.html" lang="en">View Work ↗</a>
+          </div>
+        </div>
+        <!-- 장 2: 앞 = 작업 2 그림 · 뒤 = 작업 3 글 -->
+        <div class="leaf paper" style="--i:2">
+          <div class="face front spread-r" style="--spread: url(assets/w02_henit-goods-spread.jpg)" aria-hidden="true">
+            <p class="pg-name pg-name-tr">After the Sun</p>   <!-- 애프터더썬만: 제목을 펼친 면 오른쪽 위로 (학생 요청 · 구슬 위라 안 보여서) -->
+          </div>
+          <div class="face back pg-text spread-l" style="--spread: url(assets/w03_bag-spread.jpg)" role="img" aria-label="빨간 배경, 검은 바위 위의 은색 거울 광택 가방 — 학생 작업">
+            <p class="mono">Nº002.3</p>
+            <p class="pg-name">Diesel</p>
+            <a class="mono pg-link" href="work-03.html" lang="en">View Work ↗</a>
+          </div>
+        </div>
+        <!-- 장 3: 앞 = 작업 3 그림 · 뒤 = 목차 -->
+        <div class="leaf paper" style="--i:3">
+          <div class="face front spread-r" style="--spread: url(assets/w03_bag-spread.jpg)" aria-hidden="true"></div>
+          <div class="face back pg-text">
+            <p class="mono">Index</p>
+            <ol class="pg-index mono">
+              <li><a href="work-01.html" lang="en">Henit — Artist Branding</a></li>
+              <li><a href="work-02.html" lang="en">After the Sun — SEI 1st Album</a></li>
+              <li><a href="work-03.html" lang="en">Diesel — Web Redesign</a></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <canvas id="book-gl" aria-hidden="true"></canvas>
+
+      <!-- 책 아래 구슬 썸네일: 펼친 면마다 하나. 누르면 그 면으로 넘어감, 지금 면은 크게 -->
+      <nav class="orbs" aria-label="책 페이지">
+        <button type="button" data-p="0" aria-label="표지"><span class="orb cover"></span></button>
+        <button type="button" data-p=".25" aria-label="헤닛 아티스트 브랜딩"><span class="orb" style="--img:url(assets/w01_henit-spread.jpg?v=3)"></span></button>
+        <button type="button" data-p=".48" aria-label="애프터더썬 앨범"><span class="orb" style="--img:url(assets/w02_henit-goods-spread.jpg)"></span></button>
+        <button type="button" data-p=".70" aria-label="디젤 웹 리디자인"><span class="orb" style="--img:url(assets/w03_bag-spread.jpg)"></span></button>
+        <button type="button" data-p=".95" aria-label="목차 · 작업 문의"><span class="orb end"></span></button>
+      </nav>
+
+    </div>
+  </section>
+
+  <!-- Nº001 소개: 스크롤 따라 글자가 차오름 -->
+  <section class="sec sec-grid" aria-label="어떻게 일하나">
+    <p class="label mono"><span class="n">Nº001 /</span> Intro</p>
+    <p class="reveal" id="reveal">문제는 늘 명확하지만, 해결은 쉽게 보이지 않습니다. 저는 그 사이에 놓인 맥락과 사용자의 경험을 관찰하며, 흩어진 단서들을 연결해 설득력 있는 디자인 솔루션을 만들어갑니다.</p>
+  </section>
+
+  <!-- Nº002 작업: 이름 · 연도 · 클라이언트 -->
+  <section class="sec works" id="work" aria-labelledby="work-title">
+    <div class="band small" aria-hidden="true">
+      <div class="track">
+        <span class="word">Portfolio</span><span class="dot"></span><span class="word">Portfolio</span><span class="dot"></span><span class="word">Portfolio</span><span class="dot"></span><span class="word">Portfolio</span><span class="dot"></span><span class="word">Portfolio</span><span class="dot"></span><span class="word">Portfolio</span><span class="dot"></span>
+        <span class="word">Portfolio</span><span class="dot"></span><span class="word">Portfolio</span><span class="dot"></span><span class="word">Portfolio</span><span class="dot"></span><span class="word">Portfolio</span><span class="dot"></span><span class="word">Portfolio</span><span class="dot"></span><span class="word">Portfolio</span><span class="dot"></span>
+      </div>
+    </div>
+    <div class="sec-grid">
+      <h2 class="label mono" id="work-title"><span class="n">Nº002 /</span> Work</h2>
+      <p class="mono">작업 이름 · 연도 · 클라이언트 — 누르면 작업 상세</p>
+    </div>
+    <div class="work-grid">
+      <a href="work-01.html">
+        <div class="thumb"><img src="assets/w01_henit-poster.jpg" alt="헤닛 앨범 발매 포스터 — 나선 상징과 HENIT 로고" loading="lazy" width="849" height="1200"></div>
+        <div class="meta"><span class="name">Henit<small>아티스트 브랜딩 — 로고 · 포스터 · MD</small></span><span class="year mono">2025</span><span class="client mono">가상 아티스트</span></div>
+      </a>
+      <a href="work-02.html">
+        <div class="thumb"><img src="assets/w02_afterthesun-s1-box.jpg" alt="After the Sun 아웃박스 — 흰 상자에 청록색 손글씨 로고" loading="lazy" width="1080" height="1350"></div>
+        <div class="meta"><span class="name">After the Sun<small>SEI 1st Album 패키지</small></span><span class="year mono">[연도]</span><span class="client mono">[클라이언트 / 개인]</span></div>
+      </a>
+      <a href="work-03.html">
+        <div class="thumb"><img src="assets/w03_diesel-s1-cover.jpg" alt="디젤 웹 리디자인 — 빨간 바탕, 노트북 속 메인 화면" loading="lazy" width="1920" height="1080"></div>
+        <div class="meta"><span class="name">Diesel<small>웹 리디자인 · UI/UX</small></span><span class="year mono">2025</span><span class="client mono">비공식 리디자인 · 2인 팀</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Nº003 맡길 수 있는 일 + 받는 결과물 -->
+  <section class="sec" aria-labelledby="svc-title">
+    <h2 class="label mono" id="svc-title"><span class="n">Nº003 /</span> Services · 맡길 수 있는 일</h2>
+    <div class="rows">
+      <article class="row">
+        <p class="mono">Nº003.1</p>
+        <div>
+          <h3>Group Logo · Album Poster<small>그룹 로고 · 앨범 발매 포스터</small></h3>
+          <ul>
+            <li>그룹 이름의 뜻에서 뽑은 상징 하나</li>
+            <li>로고 원본 파일</li>
+            <li>발매 포스터 인쇄용 · SNS용 파일</li>
+            <li class="todo">[시안 개수 · 수정 횟수]</li>
+          </ul>
+        </div>
+      </article>
+      <article class="row">
+        <p class="mono">Nº003.2</p>
+        <div>
+          <h3>Album Goods<small>앨범 굿즈 (스티커 · 포토카드)</small></h3>
+          <ul>
+            <li>로고와 같은 상징을 쓴 굿즈 디자인</li>
+            <li>인쇄용 파일</li>
+            <li class="todo">[시안 개수 · 수정 횟수]</li>
+          </ul>
+        </div>
+      </article>
+      <article class="row">
+        <p class="mono">Nº003.3</p>
+        <div>
+          <h3>Entertainment Web<small>엔터테인먼트 웹사이트</small></h3>
+          <ul>
+            <li>메인 · 아티스트 페이지 화면 디자인</li>
+            <li class="todo">[받는 파일 형식 · 수정 횟수]</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Nº004 일하는 순서 -->
+  <section class="sec" aria-labelledby="process-title" style="padding-top:0">
+    <h2 class="label mono" id="process-title"><span class="n">Nº004 /</span> Process · 일하는 순서</h2>
+    <ol class="process">
+      <li>문의</li><li>상담</li><li>시안</li><li>수정</li><li>전달</li>
+    </ol>
+  </section>
+
+  <!-- Nº005 연락 -->
+  <section class="sec contact" id="contact" aria-labelledby="contact-title">
+    <h2 class="label mono" id="contact-title"><span class="n">Nº005 /</span> Contact</h2>
+    <a class="big" href="mailto:hansiyeon914@naver.com?subject=%5B%EC%9E%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B4%EB%A6%84%20%C2%B7%20%EB%A7%A1%EA%B8%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EC%9D%BC"><span class="en">Get in touch →</span><span class="ko">작업 문의하기</span></a>
+    <dl class="mono">
+      <dt>Email</dt><dd><a href="mailto:hansiyeon914@naver.com?subject=%5B%EC%9E%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B4%EB%A6%84%20%C2%B7%20%EB%A7%A1%EA%B8%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EC%9D%BC">hansiyeon914@naver.com</a></dd>
+      <dt>가능 시기</dt><dd>2027년 1월부터 소규모 작업 가능 · 보통 이틀 안에 답장</dd>
+      <dt>SNS</dt><dd>[작업용 SNS]</dd>
+    </dl>
+  </section>
+</main>
+
+<!-- 끝: 화면 너비만 한 이름이 물결처럼 일렁임 (PX PUSH 구성) -->
+<footer class="footer">
+  <svg class="wave-name" viewBox="0 0 1000 190" role="img" aria-label="Han Siyeon">
+    <defs>
+      <filter id="wave" x="-5%" y="-20%" width="110%" height="140%">
+        <feTurbulence id="waveNoise" type="fractalNoise" baseFrequency="0.002 0.05" numOctaves="1" seed="4" result="n"/>
+        <feDisplacementMap id="waveMap" in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+    <text x="0" y="168" font-size="214" textLength="1000" lengthAdjust="spacingAndGlyphs" filter="url(#wave)">HAN SIYEON</text>
+  </svg>
+  <div class="foot-grid mono">
+    <p>© Han Siyeon<br>K-Pop Logo · Album Poster · Goods</p>
+    <ul>
+      <li><a href="mailto:hansiyeon914@naver.com?subject=%5B%EC%9E%91%EC%97%85%20%EB%AC%B8%EC%9D%98%5D%20%EC%9D%B4%EB%A6%84%20%C2%B7%20%EB%A7%A1%EA%B8%B0%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%EC%9D%BC">Email <span aria-hidden="true">↗</span></a></li>
+      <li><span>[작업용 SNS] <span aria-hidden="true">↗</span></span></li>
+    </ul>
+    <ul>
+      <li><a href="#work">Work <span aria-hidden="true">↗</span></a></li>
+      <li><a href="about.html">About <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </div>
+  <p class="foot-note mono">헤닛은 가상의 아티스트로 만든 개인 작업, 디젤은 2인 팀의 비공식 리디자인입니다.</p>
+</footer>
+
+<script>
+  // 스크롤 따라 단어가 회색 → 검정으로 차오름
+  (function () {
+    const el = document.getElementById('reveal');
+    el.innerHTML = el.textContent.split(' ').map(w => '<span class="w">' + w + '</span>').join(' ');
+    const words = [...el.querySelectorAll('.w')];
+    function update() {
+      const r = el.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.4)));
+      const n = Math.round(p * words.length);
+      words.forEach((w, i) => w.classList.toggle('on', i < n));
+    }
+    addEventListener('scroll', update, { passive: true }); update();
+  })();
+
+  // 끝 이름: 마우스가 가까울수록 물결이 세짐
+  (function () {
+    const map = document.getElementById('waveMap'), noise = document.getElementById('waveNoise');
+    const svg = document.querySelector('.wave-name');
+    let target = 16, cur = 16, t = 0;
+    addEventListener('pointermove', e => {
+      const r = svg.getBoundingClientRect();
+      const d = Math.abs(e.clientY - (r.top + r.height / 2));
+      target = 16 + Math.max(0, 1 - d / 300) * 50;
+    });
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    (function loop() {
+      cur += (target - cur) * 0.08; t += 0.01;
+      map.setAttribute('scale', cur.toFixed(1));
+      if (!still) noise.setAttribute('baseFrequency', (0.002 + Math.sin(t) * 0.0008).toFixed(4) + ' ' + (0.05 + Math.sin(t * 0.7) * 0.015).toFixed(4));
+      requestAnimationFrame(loop);
+    })();
+  })();
+</script>
+
+<script>
+  // 책: 덮인 채 공중에서 천천히 돌다가, 스크롤하면 표지가 열리고 한 장씩 넘어감. 마우스 쪽으로 살짝 기울어짐
+  (function () {
+    const hero = document.querySelector('.hero');
+    const book = document.getElementById('book');
+    const leaves = [...book.querySelectorAll('.leaf')];
+    const baseEl = book.querySelector('.base'), backEl = book.querySelector('.backcover');
+    const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+    const seg = (p, a, b) => clamp((p - a) / (b - a));
+    const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    // 장마다 넘어가는 구간 (전체 스크롤 0~1 중)
+    const spans = [[.06, .22], [.30, .44], [.52, .66], [.74, .88]];
+    const m = { x: 0, y: 0, tx: 0, ty: 0 };
+    addEventListener('pointermove', e => { m.tx = e.clientX / innerWidth - .5; m.ty = e.clientY / innerHeight - .5; });
+
+
+    // 구슬 썸네일: 누르면 그 면이 펼쳐지는 스크롤 위치로, 지금 면 표시
+    const orbs = [...document.querySelectorAll('.orbs button')];
+    const scrollFor = q => hero.offsetTop + q * (hero.offsetHeight - innerHeight);
+    const go = b => scrollTo({ top: scrollFor(+b.dataset.p), behavior: 'smooth' });
+    orbs.forEach(b => {
+      b.addEventListener('click', () => go(b));
+      b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') go(b); });   // 마우스를 올리기만 해도 그 면으로
+    });
+    function markOrb(p) {
+      let best = 0, d = 9;
+      orbs.forEach((b, i) => { const dd = Math.abs(+b.dataset.p - p); if (dd < d) { d = dd; best = i; } });
+      orbs.forEach((b, i) => b.toggleAttribute('aria-current', i === best));
+    }
+
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const t0 = performance.now();
+    // 마우스(폰은 손가락)로 책을 잡고 돌리기: 좌우로 끌면 돌고, 위아래로 끌면 살짝 기울어짐. 놓으면 그 힘으로 돌다가 원래 속도로
+    const AUTO = still ? 0 : 360 / 14;                    // 저절로 도는 속도 (도/초)
+    const sticky = book.parentElement;
+    const grab = { on: false, x: 0, y: 0, vel: AUTO, tilt: 0, ang: -28, last: performance.now(), canGrab: true };
+    sticky.addEventListener('pointerdown', e => {
+      if (!grab.canGrab || e.button > 0 || e.target.closest('.orbs, a, button')) return;
+      grab.on = true; grab.x = e.clientX; grab.y = e.clientY; grab.vel = 0;
+      sticky.setPointerCapture(e.pointerId); sticky.classList.add('grabbing');
+    });
+    sticky.addEventListener('pointermove', e => {
+      if (!grab.on) return;
+      const dx = e.clientX - grab.x, dy = e.clientY - grab.y;
+      grab.x = e.clientX; grab.y = e.clientY;
+      grab.ang -= dx * .45; grab.vel = -dx * .45 * 60; // 끈 방향 그대로 돌고(앞면이 마우스를 따라감), 마지막 속도를 기억
+      grab.tilt = clamp(grab.tilt - dy * .25, -35, 35);
+    });
+    const release = () => { if (!grab.on) return; grab.on = false; sticky.classList.remove('grabbing'); };
+    sticky.addEventListener('pointerup', release); sticky.addEventListener('pointercancel', release);
+    (function loop() {
+      const now = performance.now(), dt = Math.min(.05, (now - grab.last) / 1000); grab.last = now;
+      m.x += (m.tx - m.x) * .08; m.y += (m.ty - m.y) * .08;
+      const t = still ? 0 : (performance.now() - t0) / 1000;
+      const r = hero.getBoundingClientRect();
+      const p = clamp(-r.top / (hero.offsetHeight - innerHeight));
+      const open = ease(seg(p, spans[0][0], spans[0][1]));
+      const closed = 1 - open;
+      const pw = book.offsetWidth / 2;
+      const D = pw * 0.1 * closed + 8 * open;           // 책 두께: 덮였을 때 두껍게, 펼치면 납작하게
+      book.style.setProperty('--d', D.toFixed(1) + 'px');
+      book.style.setProperty('--fold', closed.toFixed(3));   // 펼치면 책등 · 단면이 사라져 가운데 선이 안 보임
+      // 층 간격: 표지(맨 위) → 종이 3장 → 뒤표지 안쪽 장 → 뒤표지(맨 아래)
+      const gap = D / (leaves.length + 1);
+      book.style.setProperty('--zb', (D / 2 - leaves.length * gap).toFixed(2) + 'px');
+
+      // 공중에 떠서 제자리에서 천천히 돎 (14초에 한 바퀴) · 위아래로 살짝 떠오름 · 펼치기 시작하면 정면으로 돌아옴
+      if (!grab.on) {
+        grab.vel += (AUTO - grab.vel) * Math.min(1, dt * 1.6);   // 놓으면 점점 원래 속도로
+        grab.ang += grab.vel * dt;
+        grab.tilt += (0 - grab.tilt) * Math.min(1, dt * 1.5);
+      }
+      grab.canGrab = p < .06;
+      sticky.classList.toggle('can-grab', grab.canGrab);
+      const spin = ((((grab.ang + 180) % 360) + 360) % 360) - 180;
+      const settle = 1 - seg(p, 0, .06);                  // 스크롤을 시작하면 정면으로 멈춰 섬
+      const bob = Math.sin(t * 1.1) * 10 * closed * settle;
+      book.style.transformOrigin = (75 - 25 * open) + '% 50%';
+      const gl = document.documentElement.classList.contains('book-gl') && p < .06;
+      window.__bookPose = { gl, yaw: spin * closed * settle + m.x * 10, pitch: 12 * closed + grab.tilt * settle + m.y * -6, roll: -4 * closed, bob };
+      book.style.visibility = gl ? 'hidden' : 'visible';
+      book.style.transform =
+        'translateX(' + (-25 * closed) + '%) translateY(' + bob.toFixed(1) + 'px) ' +
+        'rotateX(' + (12 * closed + grab.tilt * settle + m.y * -6) + 'deg) rotateY(' + (spin * closed * settle + m.x * 10) + 'deg) ' +
+        'rotateZ(' + (-4 * closed) + 'deg) scale(' + (1 + .1 * open) + ')';
+
+      // 장 넘기기: 덮인 쪽은 위에서부터 쌓이고, 넘긴 쪽은 나중에 넘긴 장이 위로
+      const n = leaves.length;
+      leaves.forEach((lf, i) => {
+        const k = ease(seg(p, spans[i][0], spans[i][1]));
+        const zClosed = D / 2 - i * gap;
+        const zOpen = -D / 2 + 2 + i * 1.5;
+        lf.style.transform = 'translateZ(' + (zClosed + (zOpen - zClosed) * k).toFixed(2) + 'px) rotateY(' + (-180 * k) + 'deg)';
+        lf.style.setProperty('--shade', (Math.sin(k * Math.PI) * .35).toFixed(3));
+      });
+      // 아래에 깔려 안 보여야 할 장은 숨김 → 펼친 면 가장자리로 밑장 · 뒤표지가 비치지 않음
+      const ks = leaves.map((lf, i) => ease(seg(p, spans[i][0], spans[i][1])));
+      leaves.forEach((lf, i) => {
+        const k = ks[i];
+        const show = (k > 0 && k < 1) ||
+          (k >= 1 && (i === n - 1 || ks[i + 1] < 1)) ||          // 왼쪽 맨 위 장
+          (k <= 0 && (i === 0 || ks[i - 1] > 0));               // 오른쪽 맨 위 장
+        lf.style.visibility = show ? '' : 'hidden';
+      });
+      baseEl.style.visibility = ks[n - 1] > 0 ? '' : 'hidden';
+      backEl.style.visibility = open > .999 ? 'hidden' : '';
+      book.style.setProperty('--open', open.toFixed(3));
+      markOrb(p);
+      document.querySelector('.orbs').style.setProperty('--open', open.toFixed(3));
+      requestAnimationFrame(loop);
+    })();
+  })();
+</script>
+
+<script type="module">
+  // 덮인 책(실사 3D): 학생이 준 앞 · 뒤 · 책등 · 옆 모델링 그림대로. 세로 결 알루미늄 앞 · 뒤 판, 둥근 금속 책등, 종이 단면,
+  // 앞판에 금속 구슬을 박아 쓴 필기체 H. 스크롤 전에는 이 3D 책이 돌고, 펼치기 직전 같은 자세의 CSS 책으로 넘김
+  import * as THREE from 'three';
+  import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+  import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+  const BEADS = [[0.3717, 0.4227], [0.3459, 0.4162], [0.3189, 0.4105], [0.2921, 0.4056], [0.2659, 0.3969], [0.2429, 0.3863], [0.2222, 0.3726], [0.2121, 0.3545], [0.213, 0.3349], [0.2235, 0.3169], [0.2435, 0.302], [0.2663, 0.2905], [0.2906, 0.2815], [0.317, 0.2752], [0.3455, 0.2707], [0.3747, 0.2673], [0.403, 0.2653], [0.432, 0.2644], [0.46, 0.264], [0.4886, 0.2643], [0.5175, 0.2654], [0.5449, 0.2666], [0.5421, 0.2863], [0.5367, 0.3061], [0.5298, 0.3261], [0.5221, 0.3457], [0.514, 0.3645], [0.5054, 0.3833], [0.4962, 0.4017], [0.4862, 0.42], [0.476, 0.4383], [0.4662, 0.4567], [0.4567, 0.4754], [0.4473, 0.4941], [0.4373, 0.5138], [0.4269, 0.5328], [0.4158, 0.5522], [0.4049, 0.5707], [0.3755, 0.5665], [0.3503, 0.5583], [0.3229, 0.5534], [0.2946, 0.5551], [0.2677, 0.5609], [0.2431, 0.5698], [0.2209, 0.5827], [0.2032, 0.598], [0.1892, 0.6157], [0.1795, 0.635], [0.1742, 0.6557], [0.1724, 0.6753], [0.1742, 0.6952], [0.1822, 0.715], [0.1962, 0.7325], [0.2161, 0.747], [0.2408, 0.7556], [0.2685, 0.7589], [0.2961, 0.7581], [0.3228, 0.7527], [0.3484, 0.7425], [0.3689, 0.7291], [0.384, 0.7122], [0.3951, 0.6929], [0.4041, 0.6731], [0.4117, 0.6539], [0.4167, 0.6336], [0.4196, 0.6137], [0.3774, 0.4827], [0.4048, 0.4814], [0.4334, 0.48], [0.4899, 0.4775], [0.5184, 0.4764], [0.5471, 0.4751], [0.5756, 0.4737], [0.6044, 0.4723], [0.6327, 0.4706], [0.66, 0.4686], [0.6874, 0.4663], [0.7155, 0.4636], [0.7439, 0.4603], [0.7715, 0.4555], [0.8046, 0.4412], [0.826, 0.429], [0.8475, 0.4152], [0.8668, 0.3993], [0.8832, 0.3831], [0.8982, 0.3659], [0.9104, 0.3485], [0.9196, 0.3298], [0.9254, 0.3105], [0.9273, 0.29], [0.9235, 0.2706], [0.9113, 0.2519], [0.8927, 0.2366], [0.8689, 0.2271], [0.8414, 0.2249], [0.814, 0.2275], [0.7869, 0.2339], [0.7632, 0.2437], [0.7403, 0.2569], [0.7195, 0.272], [0.7023, 0.2872], [0.6854, 0.3042], [0.6694, 0.3223], [0.6546, 0.3407], [0.6406, 0.3598], [0.6288, 0.3777], [0.6181, 0.3963], [0.6084, 0.4155], [0.6, 0.4357], [0.5926, 0.4568], [0.582, 0.4949], [0.5773, 0.5161], [0.5737, 0.5375], [0.5711, 0.5589], [0.5692, 0.5799], [0.5679, 0.6], [0.5673, 0.6212], [0.5676, 0.6417], [0.5685, 0.6613], [0.57, 0.6818], [0.5721, 0.7011], [0.5752, 0.7219], [0.5785, 0.7416], [0.6059, 0.7527], [0.6325, 0.7578], [0.661, 0.7605], [0.6888, 0.7608], [0.7171, 0.7593], [0.7459, 0.756], [0.7738, 0.7515], [0.7997, 0.7441], [0.8224, 0.7317], [0.8406, 0.717], [0.8552, 0.7], [0.8641, 0.6804], [0.8658, 0.6595], [0.8629, 0.6397], [0.8547, 0.62], [0.8391, 0.6037], [0.8177, 0.5917], [0.7914, 0.5864], [0.7633, 0.5911], [0.7391, 0.6001], [0.7171, 0.6132], [0.7014, 0.6296], [0.6888, 0.6473], [0.6782, 0.6661], [0.6707, 0.6859]];   // 앞판 위 구슬 자리 (가로 · 세로 0~1)
+  const sticky = document.querySelector('.hero-sticky');
+  const canvas = document.getElementById('book-gl');
+  const cssBook = document.getElementById('book');
+  const coverFace = cssBook.querySelector('.leaf .face.front');
+  const cs = getComputedStyle(document.documentElement);
+  const v = n => cs.getPropertyValue(n).trim();
+  const C = n => new THREE.Color(v(n));
+  const BG = C('--color-bg'), INK = C('--color-ink'), SUB = C('--color-sub'), LINE = C('--color-line');
+  const METAL = SUB.clone().lerp(LINE, 0.45);
+  const PERSP = 2400;   // CSS perspective와 같게 → 넘길 때 크기 · 자세가 딱 맞음
+
+  let r;
+  try { r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
+  catch (e) { canvas.remove(); throw e; }
+  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.03).texture;
+  const key = new THREE.DirectionalLight(BG, 1.4); key.position.set(-1, 2, 3); scene.add(key);
+  const back = new THREE.DirectionalLight(BG, 0.7); back.position.set(2, -1, -3); scene.add(back);
+  const cam = new THREE.PerspectiveCamera(30, 1, 10, PERSP * 3); cam.position.set(0, 0, PERSP);
+  const book = new THREE.Group(); book.rotation.order = 'XYZ'; scene.add(book);
+
+  // 세로로 민 결: 거칠기 지도(밝을수록 거칢) · 색 지도(아주 옅은 줄)
+  function streakCanvas(base, a0, a1, n) {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
+    const g = c.getContext('2d');
+    g.fillStyle = base; g.fillRect(0, 0, 1024, 1024);
+    for (let i = 0; i < n; i++) {
+      const x = Math.random() * 1024;
+      g.globalAlpha = a0 + Math.random() * (a1 - a0);
+      g.strokeStyle = Math.random() < .5 ? v('--color-bg') : v('--color-ink');
+      g.lineWidth = .25 + Math.random() * .7;
+      const y0 = Math.random() * 300 - 300, y1 = 1024 + Math.random() * 300;
+      g.beginPath(); g.moveTo(x, y0); g.lineTo(x + (Math.random() - .5) * 4, y1); g.stroke();
+    }
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
+    return t;
+  }
+  const roughMap = streakCanvas(v('--color-sub'), .03, .12, 6000);
+  const colorMap = streakCanvas(v('--color-bg'), .008, .03, 5000); colorMap.colorSpace = THREE.SRGBColorSpace;
+  const plateMat = new THREE.MeshPhysicalMaterial({ color: METAL, metalness: 1, roughness: .4, roughnessMap: roughMap, map: colorMap, envMapIntensity: 1.35,
+    anisotropy: 1, anisotropyRotation: Math.PI / 2, clearcoat: .15, clearcoatRoughness: .4 });
+  const spineMat = new THREE.MeshPhysicalMaterial({ color: METAL, metalness: 1, roughness: .22, roughnessMap: roughMap, anisotropy: .6, envMapIntensity: 1.4 });
+  const beadMat = new THREE.MeshPhysicalMaterial({ color: METAL.clone().lerp(BG, .25), metalness: 1, roughness: .12 });
+  const dimpleMat = new THREE.MeshBasicMaterial({ color: INK, transparent: true, opacity: .16, depthWrite: false });
+  // 종이 단면: 얇은 종이가 겹친 줄
+  function pagesTex(rot) {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 64;
+    const g = c.getContext('2d'); g.fillStyle = v('--color-bg'); g.fillRect(0, 0, 512, 64);
+    for (let x = 0; x < 512; x += 2 + Math.random() * 2) { g.globalAlpha = .15 + Math.random() * .25; g.fillStyle = v('--color-sub'); g.fillRect(x, 0, 1, 64); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    if (rot) { t.center.set(.5, .5); t.rotation = Math.PI / 2; }
+    return t;
+  }
+  const edgeSide = new THREE.MeshStandardMaterial({ map: pagesTex(false), roughness: .9 });
+  const edgeTB = new THREE.MeshStandardMaterial({ map: pagesTex(true), roughness: .9 });
+  const paperMat = new THREE.MeshStandardMaterial({ color: BG, roughness: .9 });
+
+  let W = 1, H = 1, T = 1;
+  function build() {
+    book.clear();
+    W = cssBook.offsetWidth / 2; H = W * 1.15; T = W * .1;   // 낮은 직사각형 1:1.15
+    const pt = W * .014, ov = W * .014, rs = T / 2 + pt * .3;
+    const plateGeo = new RoundedBoxGeometry(W, H, pt, 3, pt * .45);
+    const front = new THREE.Mesh(plateGeo, plateMat); front.position.z = T / 2 - pt / 2; book.add(front);
+    const backP = new THREE.Mesh(plateGeo, plateMat); backP.position.z = -(T / 2 - pt / 2); backP.rotation.y = Math.PI; book.add(backP);
+    // 책등: 납작한 둥근 금속 막대 + 위아래 테
+    const sp = new THREE.Mesh(new THREE.CylinderGeometry(rs, rs, H * 1.004, 64, 1), spineMat);
+    sp.scale.x = .62; sp.position.x = -W / 2; book.add(sp);
+    for (const s of [-1, 1]) {
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(rs * 1.06, rs * 1.06, H * .012, 64), spineMat);
+      cap.scale.x = .64; cap.position.set(-W / 2, s * (H / 2 - H * .006), 0); book.add(cap);
+    }
+    // 종이 덩어리
+    const x0 = -W / 2 + rs * .4, x1 = W / 2 - ov;
+    const pg = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, H - ov * 2, T - pt * 2 - .5),
+      [edgeSide, paperMat, edgeTB, edgeTB, paperMat, paperMat]);
+    pg.position.x = (x0 + x1) / 2; book.add(pg);
+    // 구슬 H
+    const rb = W * .0104;
+    const bead = new THREE.InstancedMesh(new THREE.SphereGeometry(rb, 24, 16), beadMat, BEADS.length);
+    const dimple = new THREE.InstancedMesh(new THREE.CircleGeometry(rb * 1.45, 24), dimpleMat, BEADS.length);
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(1, 1, .72), pos = new THREE.Vector3();
+    // 구슬 자리는 모델링 그림(1:1.4) 기준 → 판이 낮아져도 H 글씨는 눌리지 않게 원래 비율 그대로, 조금 줄여 가운데에
+    const gs = .82, gx = u => (u - .5) * W * gs, gy = w => -(w - .51) * W * 1.4 * gs;
+    BEADS.forEach(([u, w], i) => {
+      pos.set(gx(u), gy(w), T / 2 + rb * .12); bead.setMatrixAt(i, m.compose(pos, q, sc));
+      pos.set(gx(u) + rb * .25, gy(w) - rb * .3, T / 2 + .4); dimple.setMatrixAt(i, m.compose(pos, q, new THREE.Vector3(1, 1, 1)));
+    });
+    book.add(dimple, bead);
+  }
+  function size() {
+    const w = sticky.clientWidth, h = sticky.clientHeight;
+    r.setSize(w, h, false); cam.aspect = w / h;
+    cam.fov = 2 * Math.atan(h / 2 / PERSP) * 180 / Math.PI; cam.updateProjectionMatrix();
+    build(); capture();
+  }
+  // 정면 모습을 찍어 CSS 책 표지 그림으로 씀 → 펼칠 때 같은 표지가 넘어감
+  function capture() {
+    book.position.set(0, 0, 0); book.rotation.set(0, 0, 0);
+    r.render(scene, cam);
+    const pr = r.getPixelRatio(), k = PERSP / (PERSP - T / 2);
+    const cw = W * k * pr, ch = H * k * pr;
+    const c = document.createElement('canvas'); c.width = Math.round(cw); c.height = Math.round(ch);
+    c.getContext('2d').drawImage(canvas, canvas.width / 2 - cw / 2, canvas.height / 2 - ch / 2, cw, ch, 0, 0, cw, ch);
+    coverFace.style.backgroundImage = 'url(' + c.toDataURL('image/jpeg', .9) + ')';
+    coverFace.classList.add('cover-shot');
+    // 흐르는 PORTFOLIO 띠의 동그라미 자리에 넣을 작은 책: 비스듬히 선 모습을 투명 PNG로
+    book.rotation.set(-10 * Math.PI / 180, 32 * Math.PI / 180, 4 * Math.PI / 180);
+    r.render(scene, cam);
+    const tw = W * 1.02 * pr, th = H * 1.14 * pr, tb = document.createElement('canvas');
+    tb.width = Math.round(tw / 2); tb.height = Math.round(th / 2);
+    tb.getContext('2d').drawImage(canvas, canvas.width / 2 - tw / 2, canvas.height / 2 - th / 2, tw, th, 0, 0, tb.width, tb.height);
+    document.documentElement.style.setProperty('--book-thumb', 'url(' + tb.toDataURL('image/png') + ')');
+    document.documentElement.classList.add('book-thumb');
+    book.rotation.set(0, 0, 0);
+  }
+  addEventListener('resize', size); size();
+  document.documentElement.classList.add('book-gl');
+
+  (function loop() {
+    const P = window.__bookPose;
+    if (P) {
+      canvas.style.visibility = P.gl ? 'visible' : 'hidden';
+      if (P.gl) {
+        const d = Math.PI / 180;
+        book.position.set(0, -P.bob, 0);
+        book.rotation.set(-P.pitch * d, -P.yaw * d, -P.roll * d);
+        r.render(scene, cam);
+      }
+    }
+    requestAnimationFrame(loop);
+  })();
+</script>
+</body>
+</html>
