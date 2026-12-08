@@ -1,0 +1,27 @@
+/* tokens.css — 04_DESIGN.md와 1:1. 색 · 글자 · 간격은 여기서만 정하고, 모든 HTML과 style.css는 변수만 쓴다.
+   색 6개 이하 · 서체 3종 이하 · 글자 크기는 아래 단계 값만.
+   출처: PX PUSH (https://pxpush.com) 에서 읽은 값 + Podium (https://podium.global) 구성 · 바탕은 학생 지시로 흰색 */
+:root {
+  --color-bg: #ffffff;      /* 바탕 — 학생 지시: 흰 배경 */
+  --color-ink: #111111;     /* 글자 · 선 — PX PUSH 확인 */
+  --color-sub: #bababa;     /* 보조 글자 · 번호 라벨 — PX PUSH 확인 */
+  --color-line: #d9d9d9;    /* 가는 선 · 이미지 자리 — PX PUSH 확인 */
+  --color-accent: #03049c;  /* 파랑 점 하나 — PX PUSH 확인 (구역 바탕 파랑을 점으로만) */
+  --font-body: "Pretendard", system-ui, sans-serif;               /* 한글 본문 */
+  --font-head: "Archivo", "Pretendard", sans-serif;               /* 폭 좁은 큰 제목 — PX PUSH SemiSqueezed(유료) 대체, 폭 62% */
+  --font-mono: "IBM Plex Mono", "Pretendard", monospace;          /* 번호 라벨 · 작은 정보 — PX PUSH Mono 대체 */
+  --stretch-head: 62%;
+  --size-display: clamp(4rem, 12vw, 9.6rem);   /* 흐르는 큰 제목 띠 — PX PUSH 153.6px@1280 = 12vw */
+  --size-h1: clamp(2.5rem, 5vw, 4.5rem);
+  --size-h2: 1.5rem;
+  --size-h3: 1.125rem;
+  --size-body: 1rem;
+  --size-small: 0.75rem;   /* 번호 라벨 — PX PUSH 10px은 작아서 12px로 */
+  --leading-display: 0.96; /* PX PUSH 확인 */
+  --leading-body: 1.6;     /* 한글 본문 행간 1.5 이상 */
+  --tracking-body: -0.01em;
+  --space-section: clamp(140px, 15vw, 220px);   /* 섹션 사이 여백: 12-08 학생 요청으로 넓힘 (PC 약 190px · 폰 140px) */
+  --space-item: 20px;
+  --space-page: clamp(16px, 3.1vw, 40px);
+  --motion: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}

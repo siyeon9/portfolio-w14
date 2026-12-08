@@ -1,6 +1,6 @@
 /* style.css — 색 · 글자 · 간격은 tokens.css 변수만 씁니다.
    시안: PX PUSH(가로줄 질감 · 흐르는 큰 제목 띠 · Nº 번호 라벨 · 끝의 물결 이름) + Podium(가운데 덩어리 안으로 들어가기 · 계단식 작업 목록), 바탕은 흰색 */
-@import url("tokens.css?v=9");
+/* tokens.css는 각 HTML의 <link>로 먼저 불러옴 (배포 때 빠지지 않게) */
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }

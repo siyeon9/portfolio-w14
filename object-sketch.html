@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오브제 시안 · 한시연 (배포 전에 빼기)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="tokens.css?v=3">
+<style>
+  /* 시안 비교용 페이지 — 메뉴에 연결하지 않음. 색 · 글자 · 간격은 tokens.css 변수만 */
+  body { margin: 0; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-body); font-size: var(--size-body); line-height: var(--leading-body); }
+  .note { margin: 0; padding: var(--space-item) var(--space-page); font-size: var(--size-small); border-bottom: 1px solid var(--color-line); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--color-line); }
+  .card { position: relative; height: 62vh; min-height: 360px; background: var(--color-bg); overflow: hidden; }
+  .card.dark { background: var(--color-ink); color: var(--color-bg); }
+  .card canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .cap { position: absolute; left: var(--space-item); bottom: var(--space-item); pointer-events: none; }
+  .cap b { display: block; font-family: var(--font-head); font-size: var(--size-h2); font-weight: 800; letter-spacing: -0.02em; }
+  .cap span { font-size: var(--size-small); }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .card { height: 70vh; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+  "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js",
+  "three-bvh-csg": "https://cdn.jsdelivr.net/npm/three-bvh-csg@0.0.17/build/index.module.js"
+} }
+</script>
+</head>
+<body>
+<p class="note">오브제 시안 4개 — 칸 위에 마우스를 올려 움직여 보세요. 마음에 드는 번호를 알려 주면 그걸로 첫 화면을 만듭니다. (이 페이지는 메뉴에 연결하지 않고 배포 전에 뺍니다)</p>
+<main class="grid">
+  <section class="card" id="a"><canvas></canvas><p class="cap"><b>① H로 파낸 사과</b><span>실제 사과 스캔(Poly Haven · CC0)에 H를 칼로 파낸 자리 · 마우스로 돌려 보기</span></p></section>
+  <section class="card" id="b"><canvas></canvas><p class="cap"><b>② H로 꼰 검은 풍선</b><span>마우스를 대면 마디가 벌어짐</span></p></section>
+  <section class="card dark" id="c"><canvas></canvas><p class="cap"><b>③ 공중에 엉킨 진주 목걸이</b><span>마우스를 대면 알알이 흩어졌다 다시 꿰어짐</span></p></section>
+  <section class="card" id="d"><canvas></canvas><p class="cap"><b>④ 얇게 썬 덩어리</b><span>마우스를 대면 썬 층이 벌어짐</span></p></section>
+</main>
+
+<script type="module">
+  import * as THREE from 'three';
+  import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+  import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+  import { Brush, Evaluator, SUBTRACTION } from 'three-bvh-csg';
+
+  const css = getComputedStyle(document.documentElement);
+  const C = n => new THREE.Color(css.getPropertyValue(n).trim());
+  const INK = C('--color-ink'), BG = C('--color-bg'), SUB = C('--color-sub');
+
+  const views = [];
+  function view(id, bg, build) {
+    const card = document.getElementById(id), canvas = card.querySelector('canvas');
+    const r = new THREE.WebGLRenderer({ canvas, antialias: true });
+    r.setPixelRatio(Math.min(devicePixelRatio, 2));
+    r.toneMapping = THREE.ACESFilmicToneMapping;
+    r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+    const scene = new THREE.Scene(); scene.background = bg;
+    const pm = new THREE.PMREMGenerator(r);
+    scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+    const key = new THREE.DirectionalLight(BG, 1.4); key.position.set(2, 3, 2); scene.add(key);
+    const cam = new THREE.PerspectiveCamera(35, 1, 0.1, 50); cam.position.set(0, 0, 5.2);
+    const st = { hover: 0, ht: 0, mx: 0, my: 0, tx: 0, ty: 0 };
+    card.addEventListener('pointermove', e => {
+      const b = card.getBoundingClientRect();
+      st.tx = (e.clientX - b.left) / b.width - 0.5; st.ty = (e.clientY - b.top) / b.height - 0.5; st.ht = 1;
+    });
+    card.addEventListener('pointerleave', () => { st.ht = 0; st.tx = 0; st.ty = 0; });
+    const upd = build(scene, st, cam);
+    function size() { const w = card.clientWidth, h = card.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+    addEventListener('resize', size); size();
+    views.push({ r, scene, cam, st, upd });
+  }
+
+  // ① 사과: 실제 사과 스캔 모델(Poly Haven food_apple_01, CC0)에서 H 모양 기둥을 빼서(CSG) 파낸 자리를 만듦
+  function fleshTexture() {
+    const c = document.createElement('canvas'); c.width = c.height = 512;
+    const g = c.getContext('2d');
+    const v = n => css.getPropertyValue(n).trim();
+    g.fillStyle = v('--color-line'); g.fillRect(0, 0, 512, 512);
+    // 과육 세포: 밝은 점 · 어두운 점을 겹쳐 촉촉한 결
+    for (let i = 0; i < 2600; i++) {
+      const x = Math.random() * 512, y = Math.random() * 512, r = 1 + Math.random() * 4;
+      g.globalAlpha = 0.05 + Math.random() * 0.08;
+      g.fillStyle = Math.random() < 0.55 ? v('--color-bg') : v('--color-sub');
+      g.beginPath(); g.ellipse(x, y, r, r * (0.6 + Math.random() * 0.8), Math.random() * 3, 0, Math.PI * 2); g.fill();
+    }
+    g.globalAlpha = 1;
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2.5, 2.5);
+    return t;
+  }
+  view('a', BG.clone(), (scene, st) => {
+    const g = new THREE.Group(); scene.add(g);
+    const sun = new THREE.DirectionalLight(BG, 1.6);
+    sun.position.set(1.5, 3, 2.5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.camera.left = sun.shadow.camera.bottom = -2; sun.shadow.camera.right = sun.shadow.camera.top = 2;
+    sun.shadow.radius = 6; scene.add(sun);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.ShadowMaterial({ color: INK, opacity: 0.12 }));
+    floor.rotation.x = -Math.PI / 2; floor.position.y = -0.82; floor.receiveShadow = true; scene.add(floor);
+
+    new GLTFLoader().load('assets/apple/food_apple_01_2k.gltf', gltf => {
+      let src; gltf.scene.traverse(o => { if (o.isMesh && !src) src = o; });
+      src.updateWorldMatrix(true, false);
+      const geo = src.geometry.clone().applyMatrix4(src.matrixWorld);
+      for (const k of Object.keys(geo.attributes)) if (!['position', 'normal', 'uv'].includes(k)) geo.deleteAttribute(k);
+      geo.computeBoundingBox();
+      const size = geo.boundingBox.getSize(new THREE.Vector3()), mid = geo.boundingBox.getCenter(new THREE.Vector3());
+      const sc = 1.7 / Math.max(size.x, size.y, size.z);
+      geo.translate(-mid.x, -mid.y, -mid.z); geo.scale(sc, sc, sc);
+      geo.computeBoundingBox();
+      const zFront = geo.boundingBox.max.z;
+
+      // 칼로 판 H: 바깥 폭 ±0.3, 높이 ±0.36, 기둥 두께 0.16, 가로대 두께 0.13
+      const hp = [[-0.3,-0.36],[-0.14,-0.36],[-0.14,-0.065],[0.14,-0.065],[0.14,-0.36],[0.3,-0.36],[0.3,0.36],[0.14,0.36],[0.14,0.065],[-0.14,0.065],[-0.14,0.36],[-0.3,0.36]];
+      const prism = new THREE.ExtrudeGeometry(new THREE.Shape(hp.map(([x, y]) => new THREE.Vector2(x, y + 0.04))), { depth: 2, bevelEnabled: false });
+      prism.translate(0, 0, zFront - 0.4);
+      prism.deleteAttribute && Object.keys(prism.attributes).forEach(k => { if (!['position', 'normal', 'uv'].includes(k)) prism.deleteAttribute(k); });
+
+      const fleshTex = fleshTexture();
+      const fleshMat = new THREE.MeshPhysicalMaterial({ map: fleshTex, bumpMap: fleshTex, bumpScale: 0.6, roughness: 0.5, clearcoat: 0.4, clearcoatRoughness: 0.3 });
+      // 깊이 들어갈수록 어둡게(빛이 덜 닿는 파낸 바닥) + 칼자국 가장자리는 살짝 밝게
+      fleshMat.onBeforeCompile = sh => {
+        sh.uniforms.uZ = { value: new THREE.Vector2(zFront - 0.4, zFront) };
+        sh.vertexShader = 'varying float vZ;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vZ = position.z;');
+        sh.fragmentShader = 'varying float vZ;\nuniform vec2 uZ;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n float dep = smoothstep(uZ.x, uZ.x + 0.32, vZ);\n diffuseColor.rgb *= mix(0.45, 1.05, dep);');
+      };
+      const a = new Brush(geo, src.material), b = new Brush(prism, fleshMat);
+      a.updateMatrixWorld(); b.updateMatrixWorld();
+      const ev = new Evaluator(); ev.attributes = ['position', 'uv', 'normal']; ev.useGroups = true;
+      const carved = ev.evaluate(a, b, SUBTRACTION);
+      carved.castShadow = true; carved.receiveShadow = true;
+      g.add(carved);
+    });
+
+    return t => {
+      g.rotation.y = Math.sin(t * 0.45) * 0.5 + st.mx * 1.8;
+      g.rotation.x = st.my * 0.5;
+      g.position.y = 0.05;
+    };
+  });
+
+  // ② 풍선: 캡슐 마디를 이어 H로 꼰 검은 라텍스 풍선
+  view('b', BG.clone(), (scene, st) => {
+    const mat = new THREE.MeshPhysicalMaterial({ color: INK, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.04 });
+    const g = new THREE.Group(); scene.add(g);
+    const segs = [], R = 0.17;
+    const seg = (x, y, rz, len) => {
+      const m = new THREE.Mesh(new THREE.CapsuleGeometry(R, len, 16, 40), mat);
+      m.scale.set(1, 1, 1);
+      m.position.set(x, y, 0); m.rotation.z = rz; m.userData.b = new THREE.Vector3(x, y, 0);
+      g.add(m); segs.push(m);
+    };
+    [-0.5, 0, 0.5].forEach(y => { seg(-0.52, y, 0, 0.22); seg(0.52, y, 0, 0.22); });
+    seg(-0.17, 0, Math.PI / 2, 0.1); seg(0.17, 0, Math.PI / 2, 0.1);
+    const knot = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 12), mat);
+    knot.position.set(-0.52, -0.92, 0); g.add(knot);
+    return t => {
+      segs.forEach((m, i) => {
+        const s = 1 + 0.035 * Math.sin(t * 2.2 + i);
+        m.scale.set(s, 1 + 0.02 * Math.sin(t * 2.2 + i + 1), s);
+        m.position.copy(m.userData.b).multiplyScalar(1 + st.hover * 0.22);
+      });
+      g.rotation.y = Math.sin(t * 0.4) * 0.6 + st.mx * 1.4;
+      g.rotation.x = st.my * 0.5;
+      g.position.y = Math.sin(t * 1.1) * 0.05;
+    };
+  });
+
+  // ③ 진주 목걸이: 공중에 엉킨 줄, 마우스를 대면 알이 흩어짐
+  view('c', INK.clone(), (scene, st) => {
+    const pts = [];
+    for (let i = 0; i < 10; i++) {
+      const a = i / 10 * Math.PI * 2;
+      pts.push(new THREE.Vector3(Math.cos(a) * (0.75 + 0.25 * Math.sin(a * 3)), Math.sin(a * 2) * 0.5 + Math.sin(a * 5) * 0.12, Math.sin(a) * 0.55));
+    }
+    const curve = new THREE.CatmullRomCurve3(pts, true);
+    const N = 44;
+    const mat = new THREE.MeshPhysicalMaterial({ color: BG, roughness: 0.15, clearcoat: 1, iridescence: 0.5, iridescenceIOR: 1.3 });
+    const mesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.066, 28, 20), mat, N);
+    const g = new THREE.Group(); g.add(mesh); scene.add(g);
+    const base = [], dir = [];
+    for (let i = 0; i < N; i++) {
+      base.push(curve.getPointAt(i / N));
+      dir.push(new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize().multiplyScalar(0.3 + Math.random() * 0.9));
+    }
+    const d = new THREE.Object3D();
+    return t => {
+      for (let i = 0; i < N; i++) {
+        d.position.copy(base[i]).addScaledVector(dir[i], st.hover * (0.7 + 0.3 * Math.sin(t * 1.5 + i)));
+        d.updateMatrix(); mesh.setMatrixAt(i, d.matrix);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+      g.rotation.y = t * 0.25 + st.mx * 1.2;
+      g.rotation.x = 0.2 + st.my * 0.5;
+    };
+  });
+
+  // ④ 얇게 썬 덩어리: 울퉁불퉁한 덩어리를 가로로 얇게 썰어 층층이 띄움
+  view('d', BG.clone(), (scene, st) => {
+    const mat = new THREE.MeshPhysicalMaterial({ color: INK, roughness: 0.38, clearcoat: 0.6 });
+    const g = new THREE.Group(); scene.add(g);
+    const slices = [], N = 26;
+    for (let i = 0; i < N; i++) {
+      const y = -0.85 + 1.7 * i / (N - 1);
+      const r0 = Math.sqrt(Math.max(0.02, 0.9 * 0.9 - y * y)) * 1.05;
+      const geo = new THREE.CylinderGeometry(r0, r0, 0.035, 80, 1);
+      const pos = geo.attributes.position;
+      for (let k = 0; k < pos.count; k++) {
+        const x = pos.getX(k), z = pos.getZ(k), a = Math.atan2(z, x);
+        const s = 1 + 0.1 * Math.sin(3 * a + y * 5) + 0.05 * Math.sin(5 * a - y * 9);
+        pos.setX(k, x * s); pos.setZ(k, z * s);
+      }
+      geo.computeVertexNormals();
+      const m = new THREE.Mesh(geo, mat); m.userData.y = y; g.add(m); slices.push(m);
+    }
+    return t => {
+      const gap = 1 + st.hover * 0.5 + 0.06 * Math.sin(t * 0.8);
+      slices.forEach((m, i) => {
+        m.position.y = m.userData.y * gap;
+        m.rotation.y = Math.sin(t * 0.5 + i * 0.25) * 0.2 * (0.3 + st.hover);
+      });
+      g.rotation.y = t * 0.2 + st.mx * 1.2;
+      g.rotation.x = 0.35 + st.my * 0.4;
+    };
+  });
+
+  const clock = new THREE.Clock();
+  (function loop() {
+    const t = clock.getElapsedTime();
+    for (const v of views) {
+      const s = v.st;
+      s.mx += (s.tx - s.mx) * 0.06; s.my += (s.ty - s.my) * 0.06; s.hover += (s.ht - s.hover) * 0.05;
+      v.upd(t); v.r.render(v.scene, v.cam);
+    }
+    requestAnimationFrame(loop);
+  })();
+</script>
+</body>
+</html>
